@@ -1,0 +1,100 @@
+🎯 Backend Developer Take-Home Challenge – FreJun
+📘 Overview:
+Your task is to build a RESTful API for a simplified "Virtual Workspace Room Booking
+System" that mimics real-world room allocation constraints within a shared office setup.
+Please complete the following form to submit your assignment. Ensure all details are
+accurate. The assignment must be submitted within 48 hours of receiving this form.
+
+🧩 Problem Statement
+Design and implement an API for managing workspace room bookings, cancellations, and
+availability.
+The system should support:
+1. Booking a Room
+2. Cancelling a Booking
+3. Fetching All Booked Rooms (with user and room info)
+4. Fetching All Available Rooms
+
+🏢 Core Constraints
+● There are 15 total rooms.
+● Room Types:
+○ 8 Private Rooms
+○ 4 Conference Rooms
+○ 3 Shared Desks (each allows up to 4 users).
+● Booking Priorities:
+○ Private rooms go to individual users (1 per room).
+○ Conference rooms can be booked by teams (3+ members).
+
+○ Shared desks are auto-filled by individuals until full.
+● Booking Time Slots: 9 AM – 6 PM (hourly slots)
+○ A user/team can book only one slot at a time.
+○ Overlapping slots must be blocked for the same room.
+● Children (if any team member is marked as child: age < 10) are included in the
+headcount but do not occupy a seat.
+
+🚦 Room Allocation Rules
+● A user must choose a time slot (e.g., 10:00–11:00).
+● If a slot is full, respond with:
+"No available room for the selected slot and type."
+● Conference rooms are given only if team size >= 3.
+● Shared desks get filled sequentially.
+● Prevent double-booking through proper locking or constraints.
+
+️ Database Design Requirements
+Your schema should include (but not be limited to):
+● Users (name, age, gender)
+● Bookings (timestamp, slot, room_id, user/team reference)
+● Rooms (room_type, capacity)
+● Teams (if applicable: name, members)
+You can normalize or denormalize as needed for performance, but explain your decisions in the
+README.
+
+🔐 Business Rules
+● A cancellation must free up the slot and update availability.
+
+● Shared desk booking should allow partial fills (1–4 per desk).
+● Once a booking is made, return a unique booking ID.
+
+️ Tech Constraints
+Allowed Languages:
+● Python (Django/DRF)
+Database:
+● PostgreSQL, MySQL, or SQLite
+Deployment:
+● Must run in Docker
+● Provide a working Dockerfile and docker-compose.yml
+
+📌 API Specification (Suggested Routes)
+● POST /api/v1/bookings/
+→ Book a room
+● POST /api/v1/cancel/{booking_id}/
+→ Cancel a booking
+● GET /api/v1/bookings/
+→ View current bookings
+● GET /api/v1/rooms/available/
+→ Check room availability per slot
+
+✅ Evaluation Criteria
+● Correctness & Business Logic
+○ Does it enforce all booking rules and priorities?
+○ Is room availability correctly updated after booking/cancel?
+● Concurrency Handling
+○ Can multiple users book without race conditions?
+● Database Design
+○ Well-structured, normalized (or thoughtfully denormalized) schema
+● Code Quality
+○ Clean, readable, DRY code with docstrings or comments where needed
+● Docker Setup
+○ Works locally using Docker Compose with minimal setup
+
+🌟 Bonus Points
+● Tests for APIs
+● Admin interface or Swagger/OpenAPI docs
+● Pagination on large lists (e.g., /bookings)
+● Role-based access (admin vs. user)
+
+📥 Submission
+● Push your code to GitHub
+● Include a README.md with:
+○ Setup instructions
+○ Assumptions made
+○ In-depth API documentation or usage samples explaining implementation.
